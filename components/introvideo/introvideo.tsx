@@ -1,40 +1,30 @@
 "use client";
 
 import { useEffect, useState } from "react";
-
 export default function IntroVideo() {
   const [visible, setVisible] = useState(false);
   const [fadeOut, setFadeOut] = useState(false);
-
   useEffect(() => {
     const introVisto = sessionStorage.getItem("balsas_intro_visto");
-
     if (!introVisto) {
       sessionStorage.setItem("balsas_intro_visto", "true");
       setVisible(true);
     }
   }, []);
-
   useEffect(() => {
     if (!visible) return;
-
     document.body.style.overflow = "hidden";
-
     return () => {
       document.body.style.overflow = "";
     };
   }, [visible]);
-
   const finalizarIntro = () => {
     setFadeOut(true);
-
     setTimeout(() => {
       setVisible(false);
     }, 1050);
   };
-
   if (!visible) return null;
-
   return (
     <div
       className={`fixed inset-0 z-[9999] flex items-center justify-center
