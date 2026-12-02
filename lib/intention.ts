@@ -2,6 +2,7 @@ export type Intent =
   | "greeting"
   | "farewell"
   | "thanks"
+  | "catalog"
   | "clinical_case"
   | "product"
   | "brand"
@@ -9,20 +10,28 @@ export type Intent =
   | "procedure"
   | "general";
 
+function normalize(text: string): string {
+  return text
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .trim();
+}
+
 const greetings = [
   "hola",
   "buenas",
-  "buen día",
-  "buenos días",
+  "buen dia",
+  "buenos dias",
   "buenas tardes",
   "buenas noches",
   "hey",
-  "qué tal",
+  "que tal",
   "como estas",
 ];
 
 const farewells = [
-  "adiós",
+  "adios",
   "hasta luego",
   "nos vemos",
   "bye",
@@ -39,14 +48,90 @@ const comparisonWords = [
   "vs",
   "versus",
   "comparar",
+  "comparacion",
+  "comparativa",
+  "diferencia",
+  "diferencias",
   "mejor",
+  "cual conviene",
+  "compara",
+  "comparalo",
+  "compararla",
+  "compararlos",
+  "compararlas",
+  "comparacion",
+  "comparar",
+  "diferencia",
+  "versus",
 ];
 
 const procedureWords = [
   "protocolo",
   "procedimiento",
   "pasos",
-  "cómo hacer",
+  "como hacer",
+  "tecnica",
+  "tratamiento",
+  "preparacion",
+];
+
+const brandWords = [
+  "marca",
+  "marcas",
+  "fabricante",
+  "tokuyama",
+  "renfert",
+  "shining",
+  "zhermack",
+  "edenta",
+  "vericom",
+  "redon",
+  "audental",
+  "dentsply",
+  "planmeca",
+  "g&h",
+  "iq dental",
+];
+
+const catalogWords = [
+  "catalogo",
+  "disponible",
+  "disponibles",
+  "manejan",
+  "tienen",
+  "que productos",
+  "cuales productos",
+  "que resinas",
+  "que adhesivos",
+  "que cementos",
+  "que siliconas",
+  "que alginatos",
+  "que materiales",
+  "inventario",
+  "existencias",
+];
+
+const productWords = [
+  "producto",
+  "productos",
+  "resina",
+  "composite",
+  "adhesivo",
+  "cemento",
+  "cementacion",
+  "silicona",
+  "impresion",
+  "material",
+  "materiales",
+  "recomiendas",
+  "recomendar",
+  "alternativa",
+  "alternativas",
+  "presentacion",
+  "presentaciones",
+  "precio",
+  "comprar",
+  "venden",
 ];
 
 const clinicalWords = [
@@ -56,40 +141,67 @@ const clinicalWords = [
   "clase",
   "paciente",
   "endodoncia",
-  "restauración",
+  "restauracion",
   "resina",
-  "cementación",
+  "cementacion",
   "corona",
-  "incrustación",
+  "incrustacion",
   "operatoria",
   "implante",
   "adhesivo",
   "cemento",
+  "protesis",
+  "dentadura",
+  "dentina",
+  "pulpar",
+  "gingival",
+  "periodontal",
+  "ortodoncia",
+  "oclusion",
+  "estetica dental",
+  "hipersensibilidad",
+  "carilla",
+  "rebase",
 ];
 
+function includesAny(text: string, words: string[]) {
+  return words.some(word => text.includes(word));
+}
+
 export function detectIntent(text: string): Intent {
+  const q = normalize(text);
 
-  const q = text.toLowerCase();
+  if (!q) return "general";
 
-  if (greetings.some(w => q.includes(w)))
-    return "greeting";
+  if (greetings.includes(q)) return "greeting";
+  if (farewells.includes(q)) return "farewell";
+  if (thanks.includes(q)) return "thanks";
 
-  if (farewells.some(w => q.includes(w)))
-    return "farewell";
-
-  if (thanks.some(w => q.includes(w)))
-    return "thanks";
-
-  if (comparisonWords.some(w => q.includes(w)))
+  if (includesAny(q, comparisonWords)) {
     return "comparison";
+  }
 
-  if (procedureWords.some(w => q.includes(w)))
+  if (includesAny(q, procedureWords)) {
     return "procedure";
+  }
 
-  if (clinicalWords.some(w => q.includes(w)))
+  // Las consultas por marca tienen prioridad.
+    if (includesAny(q, brandWords)) {
+      return "brand";
+    }
+
+    // Consultas de inventario.
+    if (includesAny(q, catalogWords)) {
+      return "catalog";
+    }
+
+  if (includesAny(q, clinicalWords)) {
     return "clinical_case";
+  }
+
+  if (includesAny(q, productWords)) {
+    return "product";
+  }
 
   return "general";
 }
-
-

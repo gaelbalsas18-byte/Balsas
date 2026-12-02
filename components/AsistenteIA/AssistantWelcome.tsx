@@ -2,10 +2,18 @@
 
 import { motion, AnimatePresence } from "motion/react";
 import { useState } from "react";
+import Image from "next/image";
+import { allProducts } from "@/components/data/products";
+
+interface Recommendation {
+  id: string;
+  reason: string;
+}
 
 interface Message {
   role: "user" | "assistant";
   content: string;
+  recommendations?: Recommendation[];
 }
 
 export default function AssistantWelcome() {
@@ -50,6 +58,7 @@ export default function AssistantWelcome() {
         {
           role: "assistant",
           content: result.data.analysis,
+          recommendations: result.data.recommendations ?? [],
         },
       ]);
     } catch (error) {
@@ -268,39 +277,133 @@ export default function AssistantWelcome() {
                     : "justify-start"
                 }`}
               >
-                <div
-                  className={`
-                    max-w-[85%]
+            <div
+              className={`
+                flex
+                max-w-full
+                flex-col
+                gap-2
 
-                    rounded-2xl
+                ${
+                  message.role === "user"
+                    ? "items-end"
+                    : "items-start w-full"
+                }
+              `}
+            >
+              {/* Mensaje de texto */}
+              <div
+                className={`
+                  max-w-[85%]
+                  rounded-2xl
+                  px-4
+                  py-3
+                  text-sm
+                  leading-5
+                  shadow-[0_5px_20px_rgba(15,23,42,0.12)]
 
-                    px-4
-                    py-3
+                  ${
+                    message.role === "user"
+                      ? `
+                        rounded-br-sm
+                        bg-blue-600
+                        text-white
+                      `
+                      : `
+                        rounded-bl-sm
+                        border
+                        border-blue-100
+                        bg-white
+                        text-slate-700
+                      `
+                  }
+                `}
+              >
+                {message.content}
+              </div>
 
-                    text-sm
-                    leading-5
+              {/* Tarjetas de productos recomendados */}
+              {message.role === "assistant" &&
+                message.recommendations &&
+                message.recommendations.length > 0 && (
+                  <div className="w-full max-w-[440px] space-y-3">
+                    {message.recommendations.map((recommendation) => {
+                      const product = allProducts.find(
+                        (item) => item.id === recommendation.id
+                      );
 
-                    shadow-[0_5px_20px_rgba(15,23,42,0.12)]
+                      // Si el ID no existe en el catálogo, no mostramos una tarjeta falsa.
+                      if (!product) return null;
 
-                    ${
-                      message.role === "user"
-                        ? `
-                          rounded-br-sm
-                          bg-blue-600
-                          text-white
-                        `
-                        : `
-                          rounded-bl-sm
-                          border
-                          border-blue-100
-                          bg-white
-                          text-slate-700
-                        `
-                    }
-                  `}
-                >
-                  {message.content}
-                </div>
+                      return (
+                        <motion.div
+                          key={recommendation.id}
+                          initial={{ opacity: 0, y: 12 }}
+                          animate={{ opacity: 1, y: 0 }}
+                          transition={{ duration: 0.3 }}
+                          className="
+                            overflow-hidden
+                            rounded-xl
+                            border
+                            border-slate-200
+                            bg-white
+                            shadow-[0_5px_20px_rgba(15,23,42,0.08)]
+                          "
+                        >
+                          <div className="flex gap-3 p-3">
+                            {/* Imagen */}
+                            <div
+                              className="
+                                relative
+                                flex
+                                h-24
+                                w-24
+                                shrink-0
+                                items-center
+                                justify-center
+                                overflow-hidden
+                                rounded-lg
+                                bg-slate-50
+                              "
+                            >
+                              {product.images?.[0] ? (
+                                <Image
+                                  src={product.images[0]}
+                                  alt={product.name}
+                                  fill
+                                  sizes="96px"
+                                  className="object-contain p-2"
+                                />
+                              ) : (
+                                <span className="text-3xl">🦷</span>
+                              )}
+                            </div>
+
+                            {/* Información */}
+                            <div className="min-w-0 flex-1">
+                              <p className="text-[10px] font-semibold uppercase tracking-wide text-blue-600">
+                                {product.brand || "Balsas Dental"}
+                              </p>
+
+                              <h3 className="mt-1 text-sm font-bold leading-5 text-slate-800">
+                                {product.name}
+                              </h3>
+
+                              <p className="mt-1 text-xs text-slate-500">
+                                {product.category}
+                              </p>
+
+                              <p className="mt-2 line-clamp-3 text-xs leading-4 text-slate-600">
+                                {recommendation.reason}
+                              </p>
+                            </div>
+                          </div>
+                        </motion.div>
+                      );
+                    })}
+                  </div>
+                )}
+            </div>
               </motion.div>
             ))}
 

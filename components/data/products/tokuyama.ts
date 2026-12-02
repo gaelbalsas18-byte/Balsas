@@ -1,10 +1,11 @@
 import type { Product } from "./types";
+
 export const tokuyamaProducts: Product[] = [
 
     {
       id: "Omnicrhoma",
 
-      name: "Omnicrhoma",
+      name: "Omnichroma",
 
       category: "Restauracion",
 

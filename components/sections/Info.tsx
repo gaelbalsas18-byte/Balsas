@@ -2,7 +2,6 @@
 
 import { Manrope } from "next/font/google";
 import { motion } from "framer-motion";
-
 const manrope = Manrope({
   subsets: ["latin"],
   weight: ["400", "500", "600", "700"],
@@ -38,10 +37,8 @@ export default function Info() {
       className={`${manrope.className} relative overflow-hidden bg-white text-[#2561e4] py-24 md:py-12`}
     >
       <div className="w-full max-w-6xl mx-auto px-6 md:px-10 lg:px-12">
-
         {/* Título principal */}
         <div className="pt-20 md:pt-28 pb-20 md:pb-24">
-
           <motion.div
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
@@ -72,7 +69,6 @@ export default function Info() {
 
           {/* Texto y elemento gráfico */}
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-10 mt-12">
-
             <motion.p
               initial={{ opacity: 0, x: -20 }}
               whileInView={{ opacity: 1, x: 0 }}
