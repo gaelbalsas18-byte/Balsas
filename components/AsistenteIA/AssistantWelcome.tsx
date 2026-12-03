@@ -20,9 +20,8 @@ export default function AssistantWelcome() {
   const [caseText, setCaseText] = useState("");
   const [messages, setMessages] = useState<Message[]>([]);
   const [loading, setLoading] = useState(false);
-
   const handleSubmit = async () => {
-    const text = caseText.trim();
+  const text = caseText.trim();
 
     if (!text || loading) return;
 
@@ -48,11 +47,9 @@ export default function AssistantWelcome() {
       });
 
       const result = await response.json();
-
       if (!response.ok || !result.success) {
         throw new Error(result.message || "Ocurrió un error.");
       }
-
       setMessages((prev) => [
         ...prev,
         {
@@ -63,7 +60,6 @@ export default function AssistantWelcome() {
       ]);
     } catch (error) {
       console.error("Error al contactar Balsas IA:", error);
-
       setMessages((prev) => [
         ...prev,
         {
@@ -130,7 +126,6 @@ export default function AssistantWelcome() {
         "
       >
         {/* Mensaje */}
-
         <motion.div
           initial={{
             opacity: 0,
@@ -179,7 +174,6 @@ export default function AssistantWelcome() {
         </motion.div>
 
         {/* Robot */}
-
         <motion.div
           animate={{
             y: [0, -4, 0],
@@ -393,9 +387,9 @@ export default function AssistantWelcome() {
                                 {product.category}
                               </p>
 
-                              <p className="mt-2 line-clamp-3 text-xs leading-4 text-slate-600">
-                                {recommendation.reason}
-                              </p>
+                            <p className="mt-2 whitespace-normal break-words text-xs leading-4 text-slate-600">
+                              {recommendation.reason}
+                            </p>
                             </div>
                           </div>
                         </motion.div>

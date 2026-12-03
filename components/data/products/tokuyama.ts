@@ -1,7 +1,6 @@
 import type { Product } from "./types";
 
 export const tokuyamaProducts: Product[] = [
-
     {
       id: "Omnicrhoma",
 
@@ -192,7 +191,7 @@ export const tokuyamaProducts: Product[] = [
         "ofrece restauraciones estéticas realistas, está formulado con nuestros rellenos esféricos Supra-Nano y desarrollado por Tokuyama Dental.",
 
       images: [
-        "/Productos/Tokuyama/Resinas/Palfique LX5.jpg",
+        "/Productos/Tokuyama/Resinas/Palfiquelx5.jpg",
       ],
 
       features: [

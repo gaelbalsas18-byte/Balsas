@@ -2,49 +2,47 @@
 import type { Product } from "@/components/data/products/types";
 
 export function buildCatalogPrompt(products: Product[]) {
-
   if (products.length === 0) {
     return "NO SE ENCONTRARON PRODUCTOS RELACIONADOS EN EL CATÁLOGO.";
   }
 
-  return products.map(product => `
-
+  return products.map((product) => `
 ================================
 PRODUCTO
 ================================
 
 ID: ${product.id}
 
-Marca: ${product.brand ?? "No especificada"}
-
 Nombre: ${product.name}
+
+Marca: ${product.brand ?? "No especificada"}
 
 Categoría: ${product.category}
 
 Subcategoría: ${product.subcategory ?? "No especificada"}
 
-Descripción:
-${product.description}
+DESCRIPCIÓN ORIGINAL:
+${product.description || "No especificada"}
 
-Características:
+CARACTERÍSTICAS REGISTRADAS:
 ${product.features?.join(", ") || "No especificadas"}
 
-Presentaciones:
+PRESENTACIONES REGISTRADAS:
 ${product.presentations?.join(", ") || "No especificadas"}
 
-Aplicaciones:
+APLICACIONES REGISTRADAS:
 ${product.applications?.join(", ") || "No especificadas"}
 
-Indicaciones clínicas documentadas:
+INDICACIONES CLÍNICAS REGISTRADAS:
 ${product.clinicalIndications?.join(", ") || "No especificadas"}
 
-Tipo de material:
+TIPO DE MATERIAL:
 ${product.materialType ?? "No especificado"}
 
-Compatibilidad:
+COMPATIBILIDAD:
 ${product.compatibility?.join(", ") || "No especificada"}
 
-Limitaciones:
+LIMITACIONES:
 ${product.limitations?.join(", ") || "No especificadas"}
 
 ================================
