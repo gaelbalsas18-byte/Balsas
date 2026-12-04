@@ -1,9 +1,8 @@
+
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Geist, Geist_Mono, Manrope } from "next/font/google";
 import "./globals.css";
-import { Children } from "react";
 import Navbar from "@/components/Navbar/Navbar";
-import { Manrope } from "next/font/google";
 
 const manrope = Manrope({
   subsets: ["latin"],
@@ -25,8 +24,8 @@ export const metadata: Metadata = {
   title: "Balsas Dental",
   description: "Balsas Dental",
   icons: {
-    icon: "logos/Balsas.png"
-  }
+    icon: "/logos/Balsas.png",
+  },
 };
 
 export default function RootLayout({
@@ -35,14 +34,14 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-
-    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} {manrope.className} h-full antialiased`}>
+    <html
+      lang="es"
+      className={`${geistSans.variable} ${geistMono.variable} ${manrope.variable} h-full antialiased`}
+    >
       <body className="min-h-full flex flex-col">
-        <Navbar/>
-        <main className="pt-20">
-        {children}
-        </main>
-        </body>
+        <Navbar />
+        <main className="pt-20">{children}</main>
+      </body>
     </html>
   );
 }

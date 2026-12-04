@@ -58,11 +58,11 @@
           normalizeText(a.name).length
       );
 
-  const matches: {
-    product: Product;
-    start: number;
-    end: number;
-  }[] = [];
+    const matches: {
+      product: Product;
+      start: number;
+      end: number;
+    }[] = [];
 
   for (const product of sortedProducts) {
     const productName = normalizeText(product.name);
@@ -77,7 +77,7 @@
 
     const overlaps = matches.some(
       (match) => index < match.end && end > match.start
-    );
+  );
 
     if (!overlaps) {
       matches.push({
@@ -218,44 +218,44 @@
       },
     ];
 
-  function detectCategoryInventory(message: string) {
-    const normalized = normalizeText(message);
-    const asksForInventory =
-      /\b(que|cuales|cuantos|cuantas)\b/.test(normalized) ||
-      /\b(disponible|disponibles|manejan|tienen|hay|catalogo)\b/.test(
-        normalized
-      );
-
-  if (!asksForInventory) return null;
-
-  return (
-      categoryGroups.find((group) =>
-        group.terms.some((term) =>
-          new RegExp(`\\b${term}\\b`).test(normalized)
-        )
-      ) ?? null
-    );
-  }
-
-  function isCatalogIntent(intent: string): boolean {
-    return catalogIntents.includes(intent);
-  }
-
-  export async function POST(req: Request) {
-    try {
-      const body = await req.json();
-      const userMessage =
-        typeof body.case === "string" ? body.case.trim() : "";
-
-      if (!userMessage) {
-        return NextResponse.json(
-          {
-            success: false,
-            message: "El mensaje está vacío.",
-          },
-          { status: 400 }
+    function detectCategoryInventory(message: string) {
+      const normalized = normalizeText(message);
+      const asksForInventory =
+        /\b(que|cuales|cuantos|cuantas)\b/.test(normalized) ||
+        /\b(disponible|disponibles|manejan|tienen|hay|catalogo)\b/.test(
+          normalized
         );
-      }
+
+        if (!asksForInventory) return null;
+
+        return (
+            categoryGroups.find((group) =>
+              group.terms.some((term) =>
+                new RegExp(`\\b${term}\\b`).test(normalized)
+              )
+            ) ?? null
+          );
+        }
+
+      function isCatalogIntent(intent: string): boolean {
+        return catalogIntents.includes(intent);
+        }
+
+      export async function POST(req: Request) {
+        try {
+          const body = await req.json();
+          const userMessage =
+            typeof body.case === "string" ? body.case.trim() : "";
+
+          if (!userMessage) {
+            return NextResponse.json(
+              {
+                success: false,
+                message: "El mensaje está vacío.",
+              },
+              { status: 400 }
+            );
+          }
 
       const history: Message[] = Array.isArray(body.history)
         ? body.history.filter(
@@ -361,7 +361,6 @@
       else {
         relatedProducts = searchProducts(searchContext, 20);
       }
-
       console.log("INTENCIÓN:", intent);
       console.log("SEGUIMIENTO:", isShortFollowUp);
       console.log("MARCA DETECTADA:", brandMatch ?? "Ninguna");
@@ -667,7 +666,7 @@
             ? `
       CONSULTA ACTUAL DEL USUARIO:
 
-        ${userMessage}
+      ${userMessage}
 
       ${brandMatch && intent === "brand"
         ? `TIPO DE CONSULTA: INVENTARIO DE MARCA.
